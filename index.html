@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EBJ Fashion Gallery — Uyo, Akwa Ibom</title>
+  <meta name="description" content="EBJ Fashion Gallery — Uyo's premier destination for premium unisex fashion, accessories, footwear and more. Located at 200 Aka Rd, Uyo."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+
+  <!-- Icons loaded async — no render block -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+  <!-- GSAP core + ScrollTrigger only (no Lenis, no SplitType) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════ PRELOADER ═══════════ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <span class="preloader__logo">EBJ</span>
+      <span class="preloader__sub">Fashion Gallery</span>
+      <div class="preloader__bar"><div class="preloader__fill" id="preloaderFill"></div></div>
+      <span class="preloader__pct" id="preloaderPct">0%</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav__logo">
+      <span class="nav__logo-ebj">EBJ</span>
+      <span class="nav__logo-sub">Fashion Gallery</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#hero"       class="nav__link"><i data-lucide="home"        class="nav__icon"></i><span>Home</span></a></li>
+      <li><a href="#about"      class="nav__link"><i data-lucide="gem"         class="nav__icon"></i><span>About</span></a></li>
+      <li><a href="#services"   class="nav__link"><i data-lucide="layout-grid" class="nav__icon"></i><span>Services</span></a></li>
+      <li><a href="#collection" class="nav__link"><i data-lucide="shirt"       class="nav__icon"></i><span>Collection</span></a></li>
+      <li><a href="#contact"    class="nav__link"><i data-lucide="mail"        class="nav__icon"></i><span>Contact</span></a></li>
+    </ul>
+    <div class="nav__right">
+      <a href="tel:+2347010002218" class="nav__cta">
+        <i data-lucide="phone-call"></i><span>Call Us</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ MOBILE MENU ═══════════ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__bg"></div>
+    <button class="mobile-menu__close" id="menuClose" aria-label="Close menu">
+      <i data-lucide="x"></i>
+    </button>
+    <div class="mobile-menu__content">
+      <div class="mobile-menu__brand">
+        <span class="mm-logo">EBJ</span>
+        <span class="mm-sub">Fashion Gallery</span>
+      </div>
+      <nav class="mobile-menu__nav">
+        <a href="#hero"       class="mm-link"><span class="mm-num">01</span><span class="mm-text">Home</span><i data-lucide="arrow-up-right"></i></a>
+        <a href="#about"      class="mm-link"><span class="mm-num">02</span><span class="mm-text">About</span><i data-lucide="arrow-up-right"></i></a>
+        <a href="#services"   class="mm-link"><span class="mm-num">03</span><span class="mm-text">Services</span><i data-lucide="arrow-up-right"></i></a>
+        <a href="#collection" class="mm-link"><span class="mm-num">04</span><span class="mm-text">Collection</span><i data-lucide="arrow-up-right"></i></a>
+        <a href="#contact"    class="mm-link"><span class="mm-num">05</span><span class="mm-text">Contact</span><i data-lucide="arrow-up-right"></i></a>
+      </nav>
+      <div class="mm-footer">
+        <a href="tel:+2347010002218" class="mm-phone"><i data-lucide="phone"></i>+234 701 000 2218</a>
+        <div class="mm-socials">
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i data-lucide="video"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+
+    <!-- LEFT — pure dark, text always crisp -->
+    <div class="hero__left">
+      <div class="hero__left-inner">
+
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          <span>Now Open &nbsp;·&nbsp; Uyo, Nigeria</span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__line">Dress With</span>
+          <em class="hero__italic">Intention.</em>
+          <span class="hero__line hero__line--off">Live In Style.</span>
+        </h1>
+
+        <p class="hero__desc">
+          Premium unisex fashion — apparel, footwear &amp; accessories — curated for the bold and the confident at 200 Aka Rd, Uyo.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#collection" class="btn btn--gold"><span>Explore Collection</span><i data-lucide="arrow-right"></i></a>
+          <a href="#contact"    class="btn btn--glass"><span>Visit The Store</span><i data-lucide="map-pin"></i></a>
+        </div>
+
+        <!-- Stats sit inside left col -->
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <div class="hero__stat-val"><span class="hero__stat-num" data-target="500">0</span><sup>+</sup></div>
+            <span class="hero__stat-lbl">Products</span>
+          </div>
+          <div class="hero__stat-sep"></div>
+          <div class="hero__stat">
+            <div class="hero__stat-val"><span class="hero__stat-num" data-target="5">0</span><sup>&#9733;</sup></div>
+            <span class="hero__stat-lbl">Rating</span>
+          </div>
+          <div class="hero__stat-sep"></div>
+          <div class="hero__stat">
+            <div class="hero__stat-val"><span class="hero__stat-num" data-target="3">0</span><sup>k+</sup></div>
+            <span class="hero__stat-lbl">Happy Clients</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT — animated image panel, no text lives here -->
+    <div class="hero__right">
+
+      <!-- Ken Burns animated image — slides through 3 photos via CSS -->
+      <div class="hero__reel">
+        <div class="hero__reel-track">
+          <div class="hero__reel-slide">
+            <img src="images/a1.png"
+              alt="Fashion model" loading="eager" fetchpriority="high" decoding="async"/>
+          </div>
+          <div class="hero__reel-slide">
+            <img src="images/a2.png"
+              alt="Style" loading="lazy" decoding="async"/>
+          </div>
+          <div class="hero__reel-slide">
+            <img src="images/a4.png"
+              alt="Boutique" loading="lazy" decoding="async"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating gold label cards -->
+      <div class="hero__tag hero__tag--1">
+        <i data-lucide="sparkles"></i>
+        <span>New Arrivals</span>
+      </div>
+      <div class="hero__tag hero__tag--2">
+        <i data-lucide="star"></i>
+        <span>5★ Rated</span>
+      </div>
+
+      <!-- Slim gold vertical rule connecting the two halves -->
+      <div class="hero__divider"></div>
+    </div>
+
+    <!-- Bottom ticker spans full width -->
+    <div class="hero__ticker">
+      <div class="hero__ticker-track">
+        <span>Sleek &amp; Chic</span><span class="tsep">·</span>
+        <span>Vintage Shirts</span><span class="tsep">·</span>
+        <span>Luxury Watches</span><span class="tsep">·</span>
+        <span>Premium Footwear</span><span class="tsep">·</span>
+        <span>Classy Bags</span><span class="tsep">·</span>
+        <span>Designer Belts</span><span class="tsep">·</span>
+        <span>Sleek &amp; Chic</span><span class="tsep">·</span>
+        <span>Vintage Shirts</span><span class="tsep">·</span>
+        <span>Luxury Watches</span><span class="tsep">·</span>
+        <span>Premium Footwear</span><span class="tsep">·</span>
+        <span>Classy Bags</span><span class="tsep">·</span>
+        <span>Designer Belts</span><span class="tsep">·</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════ ABOUT ═══════════ -->
+  <section class="about" id="about">
+    <div class="about__container">
+      <div class="about__media">
+        <div class="about__img-main reveal-up">
+          <img src="images/bk1.png" alt="Boutique interior" loading="lazy" decoding="async"/>
+          <div class="about__img-badge"><i data-lucide="award"></i><span>Premium Quality</span></div>
+        </div>
+        <div class="about__img-stack">
+          <div class="about__img-sm reveal-up" style="--d:0.1s">
+            <img src="images/im.png" alt="Fashion" loading="lazy" decoding="async"/>
+          </div>
+          <div class="about__img-sm reveal-up" style="--d:0.2s">
+            <img src="images/img1.png" alt="Style" loading="lazy" decoding="async"/>
+          </div>
+        </div>
+      </div>
+      <div class="about__copy">
+        <div class="section-label reveal-up"><i data-lucide="gem"></i><span>About The Gallery</span></div>
+        <h2 class="section-title reveal-up">Where Fashion<br>Meets <em>Luxury</em></h2>
+        <p class="about__body reveal-up">EBJ Fashion Gallery is Uyo's premier destination for those who believe style is a language spoken without words. Nestled at 200 Aka Road, we offer a hand-picked selection of unisex apparel, accessories, and footwear that marry affordability with undeniable quality.</p>
+        <p class="about__body reveal-up">From vintage shirts that tell stories to luxury-style watches that command attention — every piece in our gallery earns its place.</p>
+        <div class="about__perks reveal-up">
+          <div class="about__perk"><div class="about__perk-icon"><i data-lucide="wifi"></i></div><span>Free Wi-Fi</span></div>
+          <div class="about__perk"><div class="about__perk-icon"><i data-lucide="door-open"></i></div><span>Fitting Room</span></div>
+          <div class="about__perk"><div class="about__perk-icon"><i data-lucide="truck"></i></div><span>Delivery</span></div>
+          <div class="about__perk"><div class="about__perk-icon"><i data-lucide="package-check"></i></div><span>In-Store Pickup</span></div>
+        </div>
+        <a href="#collection" class="btn btn--gold reveal-up" style="margin-top:8px">
+          <span>See The Collection</span><i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SERVICES ═══════════ -->
+  <section class="services" id="services">
+    <div class="services__container">
+      <div class="services__header">
+        <div class="section-label reveal-up"><i data-lucide="layout-grid"></i><span>What We Offer</span></div>
+        <h2 class="section-title reveal-up">Our <em>Services</em></h2>
+        <p class="services__sub reveal-up">Every experience at EBJ is designed to be seamless, stylish and unforgettable.</p>
+      </div>
+      <div class="services__grid">
+
+        <div class="svc-card reveal-up" style="--d:0s">
+          <div class="svc-card__img"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=560&auto=format&fit=crop&q=70" alt="Retail" loading="lazy" decoding="async"/></div>
+          <div class="svc-card__body">
+            <div class="svc-card__icon"><i data-lucide="shopping-bag"></i></div>
+            <h3 class="svc-card__title">Retail Sales</h3>
+            <p class="svc-card__desc">Premium unisex fashion at prices that respect your wallet — in-store and via delivery.</p>
+          </div>
+        </div>
+
+        <div class="svc-card reveal-up" style="--d:0.08s">
+          <div class="svc-card__img"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=560&auto=format&fit=crop&q=70" alt="Apparel" loading="lazy" decoding="async"/></div>
+          <div class="svc-card__body">
+            <div class="svc-card__icon"><i data-lucide="shirt"></i></div>
+            <h3 class="svc-card__title">Apparel</h3>
+            <p class="svc-card__desc">Vintage shirts, trendy polos, and bold statement pieces for those who understand dressing well.</p>
+          </div>
+        </div>
+
+        <div class="svc-card reveal-up" style="--d:0.16s">
+          <div class="svc-card__img"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=560&auto=format&fit=crop&q=70" alt="Accessories" loading="lazy" decoding="async"/></div>
+          <div class="svc-card__body">
+            <div class="svc-card__icon"><i data-lucide="watch"></i></div>
+            <h3 class="svc-card__title">Accessories</h3>
+            <p class="svc-card__desc">Classy bags, refined belts, and luxury-style timepieces — the right accessory transforms a look.</p>
+          </div>
+        </div>
+
+        <div class="svc-card reveal-up" style="--d:0.24s">
+          <div class="svc-card__img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=560&auto=format&fit=crop&q=70" alt="Footwear" loading="lazy" decoding="async"/></div>
+          <div class="svc-card__body">
+            <div class="svc-card__icon"><i data-lucide="footprints"></i></div>
+            <h3 class="svc-card__title">Footwear</h3>
+            <p class="svc-card__desc">Durable, elegant shoes and slippers built for everyday life — whether stepping out or stepping up.</p>
+          </div>
+        </div>
+
+        <div class="svc-card reveal-up" style="--d:0.32s">
+          <div class="svc-card__img"><img src="https://i.pinimg.com/1200x/34/d2/46/34d246e12aca69a5c0b3f24a1acc8c7f.jpg" alt="Delivery" loading="lazy" decoding="async"/></div>
+          <div class="svc-card__body">
+            <div class="svc-card__icon"><i data-lucide="truck"></i></div>
+            <h3 class="svc-card__title">Delivery</h3>
+            <p class="svc-card__desc">Can't make it in person? We bring EBJ to you — so you never miss a new arrival.</p>
+          </div>
+        </div>
+
+        <div class="svc-card reveal-up" style="--d:0.4s">
+          <div class="svc-card__img"><img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=560&auto=format&fit=crop&q=70" alt="In-store" loading="lazy" decoding="async"/></div>
+          <div class="svc-card__body">
+            <div class="svc-card__icon"><i data-lucide="store"></i></div>
+            <h3 class="svc-card__title">In-Store Experience</h3>
+            <p class="svc-card__desc">Fitting rooms, free Wi-Fi, and an atmosphere that makes shopping feel like a luxury event.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ COLLECTION ═══════════ -->
+  <section class="collection" id="collection">
+    <div class="collection__header">
+      <div class="section-label reveal-up"><i data-lucide="sparkles"></i><span>The Collection</span></div>
+      <h2 class="section-title reveal-up">Curated for<br>the <em>Confident</em></h2>
+      <p class="collection__sub reveal-up">Hand-picked pieces from every category, always refreshed with new arrivals.</p>
+    </div>
+
+    <div class="collection__grid">
+      <div class="col-card col-card--tall reveal-up" style="--d:0s">
+        <img src="https://i.pinimg.com/1200x/31/0f/19/310f197232d41327158cef329ffbfe6e.jpg" alt="Vintage Shirts" loading="lazy" decoding="async"/>
+        <div class="col-card__info">
+          <span class="col-card__cat">Apparel</span>
+          <h3 class="col-card__title">Vintage Shirts</h3>
+          <p>Timeless cuts, modern attitude</p>
+        </div>
+      </div>
+      <div class="col-card reveal-up" style="--d:0.1s">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=75" alt="Classy Bags" loading="lazy" decoding="async"/>
+        <div class="col-card__info">
+          <span class="col-card__cat">Accessories</span>
+          <h3 class="col-card__title">Classy Bags</h3>
+          <p>Statement pieces for her</p>
+        </div>
+      </div>
+      <div class="col-card reveal-up" style="--d:0.2s">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=75" alt="Luxury Watches" loading="lazy" decoding="async"/>
+        <div class="col-card__info">
+          <span class="col-card__cat">Accessories</span>
+          <h3 class="col-card__title">Luxury Watches</h3>
+          <p>Time, worn elegantly</p>
+        </div>
+      </div>
+      <div class="col-card col-card--wide reveal-up" style="--d:0.15s">
+        <img src="https://i.pinimg.com/736x/63/85/35/638535f635967ddadf5e0f16790a699b.jpg" alt="Trendy Polos" loading="lazy" decoding="async"/>
+        <div class="col-card__info">
+          <span class="col-card__cat">Apparel</span>
+          <h3 class="col-card__title">Trendy Polos</h3>
+          <p>Clean lines, confident style</p>
+        </div>
+      </div>
+      <div class="col-card reveal-up" style="--d:0.3s">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=75" alt="Premium Shoes" loading="lazy" decoding="async"/>
+        <div class="col-card__info">
+          <span class="col-card__cat">Footwear</span>
+          <h3 class="col-card__title">Premium Shoes</h3>
+          <p>Built for every occasion</p>
+        </div>
+      </div>
+      <div class="col-card reveal-up" style="--d:0.35s">
+        <img src="https://i.pinimg.com/1200x/15/76/7b/15767b8e91d91c963cec0193e99bf4df.jpg" alt="Designer Belts" loading="lazy" decoding="async"/>
+        <div class="col-card__info">
+          <span class="col-card__cat">Accessories</span>
+          <h3 class="col-card__title">Designer Belts</h3>
+          <p>The detail that defines</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="collection__cta reveal-up">
+      <a href="#contact" class="btn btn--gold"><span>Inquire About Any Item</span><i data-lucide="send"></i></a>
+      <a href="tel:+2347010002218" class="btn btn--outline"><span>Call To Order</span><i data-lucide="phone"></i></a>
+    </div>
+  </section>
+
+  <!-- ═══════════ HOURS BANNER ═══════════ -->
+  <div class="hours-banner">
+    <div class="hours-banner__inner">
+      <div class="hb-item"><div class="hb-icon"><i data-lucide="clock"></i></div><div><span class="hb-day">Mon – Sat</span><span class="hb-time">8:00 AM – 9:00 PM</span></div></div>
+      <div class="hb-sep"></div>
+      <div class="hb-item"><div class="hb-icon"><i data-lucide="sun"></i></div><div><span class="hb-day">Sunday</span><span class="hb-time">3:00 PM – 9:00 PM</span></div></div>
+      <div class="hb-sep"></div>
+      <div class="hb-item"><div class="hb-icon"><i data-lucide="map-pin"></i></div><div><span class="hb-day">Find Us</span><span class="hb-time">200 Aka Rd, Uyo</span></div></div>
+      <div class="hb-sep"></div>
+      <div class="hb-item"><div class="hb-icon"><i data-lucide="phone"></i></div><div><span class="hb-day">Call / WhatsApp</span><span class="hb-time">+234 701 000 2218</span></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CONTACT ═══════════ -->
+  <section class="contact" id="contact">
+    <div class="contact__container">
+
+      <div class="contact__left">
+        <div class="section-label reveal-up"><i data-lucide="mail"></i><span>Get In Touch</span></div>
+        <h2 class="section-title reveal-up">Let's Talk <em>Fashion</em></h2>
+        <p class="contact__body reveal-up">Have a question, want to check stock, or need delivery? We're always happy to hear from you.</p>
+
+        <div class="contact__info reveal-up">
+          <a href="tel:+2347010002218" class="cinfo">
+            <div class="cinfo__icon"><i data-lucide="phone"></i></div>
+            <div><span class="cinfo__lbl">Phone / WhatsApp</span><span class="cinfo__val">+234 701 000 2218</span></div>
+          </a>
+          <div class="cinfo">
+            <div class="cinfo__icon"><i data-lucide="map-pin"></i></div>
+            <div><span class="cinfo__lbl">Address</span><span class="cinfo__val">200 Aka Rd, Uyo 520102, Akwa Ibom</span></div>
+          </div>
+          <div class="cinfo">
+            <div class="cinfo__icon"><i data-lucide="instagram"></i></div>
+            <div><span class="cinfo__lbl">Instagram</span><span class="cinfo__val">@ebj_fashion_gallery</span></div>
+          </div>
+          <div class="cinfo">
+            <div class="cinfo__icon"><i data-lucide="video"></i></div>
+            <div><span class="cinfo__lbl">TikTok</span><span class="cinfo__val">EBJ Fashion Gallery</span></div>
+          </div>
+        </div>
+
+        <form class="contact__form reveal-up" id="contactForm" novalidate>
+          <h3 class="contact__form-title">Send a Message</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="formName">Full Name</label>
+              <div class="form-wrap"><i data-lucide="user" class="form-icon"></i><input type="text" id="formName" name="name" class="form-input" placeholder="Your name" required/></div>
+              <span class="form-err" id="nameErr">Please enter your name</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formPhone">Phone</label>
+              <div class="form-wrap"><i data-lucide="phone" class="form-icon"></i><input type="tel" id="formPhone" name="phone" class="form-input" placeholder="+234 xxx xxx xxxx"/></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="formEmail">Email Address</label>
+            <div class="form-wrap"><i data-lucide="at-sign" class="form-icon"></i><input type="email" id="formEmail" name="email" class="form-input" placeholder="you@example.com" required/></div>
+            <span class="form-err" id="emailErr">Please enter a valid email</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="formSubject">Interest</label>
+            <div class="form-wrap form-wrap--sel">
+              <i data-lucide="tag" class="form-icon"></i>
+              <select id="formSubject" name="subject" class="form-input form-select">
+                <option value="">Select a category</option>
+                <option>Apparel</option><option>Accessories</option><option>Footwear</option>
+                <option>Delivery Enquiry</option><option>General Enquiry</option>
+              </select>
+              <i data-lucide="chevron-down" class="form-sel-arrow"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="formMsg">Message</label>
+            <div class="form-wrap"><i data-lucide="message-square" class="form-icon form-icon--top"></i><textarea id="formMsg" name="message" class="form-input form-textarea" placeholder="Tell us what you need..." required rows="4"></textarea></div>
+            <span class="form-err" id="msgErr">Please enter a message</span>
+          </div>
+          <button type="submit" class="btn btn--gold btn--full" id="submitBtn">
+            <span class="btn__text">Send Message</span>
+            <i data-lucide="send" class="btn__icon"></i>
+            <span class="btn__loader hidden" id="btnLoader"><i data-lucide="loader-circle" class="spin-icon"></i></span>
+          </button>
+          <div class="form-success hidden" id="formSuccess">
+            <i data-lucide="check-circle"></i><span>Message sent! We'll be in touch shortly.</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- MAP -->
+      <div class="contact__right reveal-up" style="--d:0.15s">
+        <div class="map-wrap">
+          <div class="map-label"><i data-lucide="map-pin"></i><span>200 Aka Rd, Uyo, Akwa Ibom</span></div>
+          <iframe
+            class="map-iframe"
+            title="EBJ Fashion Gallery Location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.9!2d7.9209!3d5.0279!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x105d559c7b5e5555%3A0xabc123!2s200+Aka+Rd%2C+Uyo%2C+Akwa+Ibom+520102!5e0!3m2!1sen!2sng!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-card">
+            <div class="map-card__hours">
+              <i data-lucide="clock"></i>
+              <div>
+                <span>Mon–Sat &nbsp; 8:00 AM – 9:00 PM</span>
+                <span>Sunday &nbsp;&nbsp; 3:00 PM – 9:00 PM</span>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=200+Aka+Rd,+Uyo,+Akwa+Ibom" target="_blank" rel="noopener" class="btn btn--gold btn--sm">
+              <span>Get Directions</span><i data-lucide="navigation"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">EBJ</span>
+        <span class="footer__tagline">Fashion Gallery</span>
+        <p class="footer__desc">Premium unisex fashion in the heart of Uyo, Akwa Ibom, Nigeria.</p>
+        <div class="footer__socials">
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i data-lucide="video"></i></a>
+          <a href="tel:+2347010002218" aria-label="Call"><i data-lucide="phone"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Navigate</h4>
+        <a href="#hero">Home</a><a href="#about">About</a>
+        <a href="#services">Services</a><a href="#collection">Collection</a><a href="#contact">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Collection</h4>
+        <a href="#collection">Vintage Shirts</a><a href="#collection">Trendy Polos</a>
+        <a href="#collection">Classy Bags</a><a href="#collection">Luxury Watches</a>
+        <a href="#collection">Premium Footwear</a>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Visit Us</h4>
+        <p class="footer__address">200 Aka Rd, Uyo 520102<br>Akwa Ibom, Nigeria</p>
+        <a href="tel:+2347010002218" class="footer__phone">+234 701 000 2218</a>
+        <div class="footer__hours">
+          <span>Mon–Sat: 8AM – 9PM</span>
+          <span>Sunday: 3PM – 9PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 EBJ Fashion Gallery. All rights reserved.</span>
+      <span class="footer__slogan">Sleek &amp; Chic &nbsp;·&nbsp; Uyo, Nigeria</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════ BACK TO TOP ═══════════ -->
+  <button class="btt" id="btt" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
